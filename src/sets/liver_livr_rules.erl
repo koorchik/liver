@@ -1165,6 +1165,16 @@ args(Rule, Args) when Rule =:= boolean; Rule =:= digits; Rule =:= any;
         [] -> none;
         _ -> throw(invalid_args)
     end;
+args(like, Args) ->
+    Pattern = case Args of
+        [RegEx|_] -> RegEx;
+        RegEx     -> RegEx
+    end,
+    %% Only an invalid pattern is an error, other wrong arguments are ignored as before
+    case is_binary(Pattern) andalso re:compile(Pattern, [unicode]) of
+        {error, _} -> throw(invalid_args);
+        _          -> Args
+    end;
 args(not_one_of, Args) ->
     non_empty([primitive_arg(Arg) || Arg <- args_list(Args)]);
 args(max_decimals, Args) ->

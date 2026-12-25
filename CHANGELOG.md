@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `livr_spec`: `iso_date` returns `WRONG_DATE` for a number or a boolean
   (was `FORMAT_ERROR`), accepts only ASCII digits, and an argument that is
   not an options object is a schema error (LIVR 2.5).
+- `livr_spec`: `like` with an invalid pattern is a schema error (was the field
+  error `invalid_pattern`).
 
 ### Fixed
 
